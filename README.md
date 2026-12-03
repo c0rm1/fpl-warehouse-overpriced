@@ -42,25 +42,27 @@ The public FPL API (`fetch.py`):
 
 ![Overpriced and bargain XIs](figures/overpriced_map.png)
 
-**Overpriced XI** (price, overpriced by):
+**Overpriced XI**, a 4-3-3 (price, overpriced by):
 
 | Position | Players |
 | --- | --- |
 | GK | Pickford £5.5m (+1.1) |
 | DEF | Tarkowski £6.1m (+1.8) · O'Reilly £6.2m (+1.6) · Gvardiol £5.5m (+1.0) · Guéhi £5.9m (+0.6) |
-| MID | Semenyo £8.1m (+2.7) · Cunha £7.7m (+2.4) · Palmer £9.7m (+1.7) · Cherki £7.7m (+1.5) |
-| FWD | Haaland £15.7m (+1.6) · Havertz £7.4m (+1.2) |
+| MID | Semenyo £8.1m (+2.7) · Cunha £7.7m (+2.4) · Palmer £9.7m (+1.7) |
+| FWD | Haaland £15.7m (+1.7) · Havertz £7.4m (+1.2) · Wissa £5.8m (+0.8) |
 
 Semenyo is the clearest case: 4.75 points per appearance, from underlying numbers worth 3.15.
 
-**Bargain XI:**
+**Bargain XI**, a 4-3-3:
 
 | Position | Players |
 | --- | --- |
 | GK | Tzolakis £4.7m (−2.0) |
 | DEF | Bogle £4.9m (−5.5) · De Cuyper £5.6m (−3.8) · Van Hecke £5.3m (−3.2) · Silva £5.1m (−2.4) |
-| MID | Le Fée £5.7m (−4.1) · Groß £6.4m (−3.3) · Tavernier £6.9m (−3.3) · Barnes £6.1m (−3.0) |
-| FWD | Barry £5.7m (−7.5) · Brobbey £5.6m (−4.7) |
+| MID | Le Fée £5.7m (−4.1) · Groß £6.4m (−3.3) · Tavernier £6.9m (−3.3) |
+| FWD | Barry £5.7m (−7.5) · Brobbey £5.6m (−4.7) · Calvert-Lewin £6.1m (−3.9) |
+
+Players are drawn as plain shirts in their club's home colours (no crests or photos).
 
 **From the cube** (`figures/cube_pivot.png`):
 - Points per appearance rise with price band in every position except goalkeeper. Budget keepers (3.46) out-score mid-range ones (3.39).

@@ -58,8 +58,8 @@ def fair_prices(f: pd.DataFrame, players: pd.DataFrame, min_minutes: int = 450) 
     return agg.sort_values("overpriced_by", ascending=False)
 
 
-def pick_xi(v: pd.DataFrame, overpriced: bool, shape=(("GKP", 1), ("DEF", 4), ("MID", 4), ("FWD", 2))) -> pd.DataFrame:
-    """The most over- (or under-) priced 1-4-4-2. The overpriced side only considers players owned by at
+def pick_xi(v: pd.DataFrame, overpriced: bool, shape=(("GKP", 1), ("DEF", 4), ("MID", 3), ("FWD", 3))) -> pd.DataFrame:
+    """The most over- (or under-) priced 4-3-3. The overpriced side only considers players owned by at
     least 5% of managers: the question is which popular picks you're overpaying for."""
     out = []
     for pos, n in shape:

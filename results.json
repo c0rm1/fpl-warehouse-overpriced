@@ -199,15 +199,6 @@
       "xpts_per_app": 4.03
     },
     {
-      "web_name": "Cherki",
-      "position": "MID",
-      "price_now": 7.7,
-      "fair_price": 6.23,
-      "overpriced_by": 1.47,
-      "pts_per_app": 5.5,
-      "xpts_per_app": 3.43
-    },
-    {
       "web_name": "Haaland",
       "position": "FWD",
       "price_now": 15.7,
@@ -224,6 +215,15 @@
       "overpriced_by": 1.21,
       "pts_per_app": 4.0,
       "xpts_per_app": 3.83
+    },
+    {
+      "web_name": "Wissa",
+      "position": "FWD",
+      "price_now": 5.8,
+      "fair_price": 5.0,
+      "overpriced_by": 0.8,
+      "pts_per_app": 1.85,
+      "xpts_per_app": 3.39
     }
   ],
   "underpriced_xi": [
@@ -300,15 +300,6 @@
       "xpts_per_app": 4.75
     },
     {
-      "web_name": "Barnes",
-      "position": "MID",
-      "price_now": 6.1,
-      "fair_price": 9.05,
-      "overpriced_by": -2.95,
-      "pts_per_app": 5.85,
-      "xpts_per_app": 4.37
-    },
-    {
       "web_name": "Barry",
       "position": "FWD",
       "price_now": 5.7,
@@ -325,6 +316,15 @@
       "overpriced_by": -4.7,
       "pts_per_app": 4.0,
       "xpts_per_app": 4.56
+    },
+    {
+      "web_name": "Calvert-Lewin",
+      "position": "FWD",
+      "price_now": 6.1,
+      "fair_price": 10.03,
+      "overpriced_by": -3.93,
+      "pts_per_app": 4.38,
+      "xpts_per_app": 4.51
     }
   ],
   "players_rated": 251
