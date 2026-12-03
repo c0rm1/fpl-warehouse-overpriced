@@ -1,0 +1,331 @@
+{
+  "warehouse": {
+    "dim_position": 4,
+    "dim_team": 20,
+    "dim_player": 675,
+    "dim_gameweek": 38,
+    "dim_price_band": 12,
+    "fact_player_gw": 5955
+  },
+  "gameweeks_played": 13,
+  "olap": {
+    "top_club_by_points": "BHA",
+    "drill_down_top3": [
+      {
+        "web_name": "Gro\u00df",
+        "points": 79,
+        "xg": 3.57,
+        "xa": 3.24
+      },
+      {
+        "web_name": "Gomez",
+        "points": 59,
+        "xg": 2.57,
+        "xa": 1.53
+      },
+      {
+        "web_name": "Ayari",
+        "points": 52,
+        "xg": 2.73,
+        "xa": 0.6
+      }
+    ],
+    "slice_home": [
+      {
+        "position": "DEF",
+        "pts_per_appearance": 3.31
+      },
+      {
+        "position": "FWD",
+        "pts_per_appearance": 3.25
+      },
+      {
+        "position": "GKP",
+        "pts_per_appearance": 3.49
+      },
+      {
+        "position": "MID",
+        "pts_per_appearance": 2.94
+      }
+    ],
+    "dice": [
+      {
+        "position": "FWD",
+        "price_band": "mid-range",
+        "players": 7,
+        "pts_per_appearance": 3.8
+      },
+      {
+        "position": "FWD",
+        "price_band": "premium",
+        "players": 2,
+        "pts_per_appearance": 6.89
+      },
+      {
+        "position": "MID",
+        "price_band": "mid-range",
+        "players": 42,
+        "pts_per_appearance": 3.53
+      },
+      {
+        "position": "MID",
+        "price_band": "premium",
+        "players": 3,
+        "pts_per_appearance": 4.96
+      }
+    ],
+    "pivot_pts_per_appearance": {
+      "budget": {
+        "DEF": 2.9,
+        "FWD": 2.66,
+        "GKP": 3.46,
+        "MID": 2.56
+      },
+      "mid-range": {
+        "DEF": 3.1,
+        "FWD": 3.61,
+        "GKP": 3.39,
+        "MID": 3.66
+      },
+      "premium": {
+        "DEF": 4.01,
+        "FWD": 6.36,
+        "GKP": 3.96,
+        "MID": 4.47
+      }
+    }
+  },
+  "xpts_coefficients": {
+    "DEF": {
+      "expected_goals": 6.022,
+      "expected_assists": 1.275,
+      "expected_goals_conceded": -1.193,
+      "played_60": 3.763,
+      "played": 1.271
+    },
+    "FWD": {
+      "expected_goals": 4.262,
+      "expected_assists": 0.559,
+      "expected_goals_conceded": 0.108,
+      "played_60": 1.726,
+      "played": 0.87
+    },
+    "GKP": {
+      "expected_goals_conceded": -1.657,
+      "saves": 0.605,
+      "played_60": 3.229,
+      "played": 1.012
+    },
+    "MID": {
+      "expected_goals": 5.605,
+      "expected_assists": 2.951,
+      "expected_goals_conceded": -0.146,
+      "played_60": 1.957,
+      "played": 0.963
+    }
+  },
+  "xpts_vs_points_corr_per_appearance": 0.589,
+  "overpriced_xi": [
+    {
+      "web_name": "Pickford",
+      "position": "GKP",
+      "price_now": 5.5,
+      "fair_price": 4.4,
+      "overpriced_by": 1.1,
+      "pts_per_app": 3.31,
+      "xpts_per_app": 3.48
+    },
+    {
+      "web_name": "Tarkowski",
+      "position": "DEF",
+      "price_now": 6.1,
+      "fair_price": 4.29,
+      "overpriced_by": 1.81,
+      "pts_per_app": 4.73,
+      "xpts_per_app": 3.26
+    },
+    {
+      "web_name": "O'Reilly",
+      "position": "DEF",
+      "price_now": 6.2,
+      "fair_price": 4.58,
+      "overpriced_by": 1.62,
+      "pts_per_app": 1.73,
+      "xpts_per_app": 3.32
+    },
+    {
+      "web_name": "Gvardiol",
+      "position": "DEF",
+      "price_now": 5.5,
+      "fair_price": 4.51,
+      "overpriced_by": 0.99,
+      "pts_per_app": 4.38,
+      "xpts_per_app": 3.31
+    },
+    {
+      "web_name": "Gu\u00e9hi",
+      "position": "DEF",
+      "price_now": 5.9,
+      "fair_price": 5.3,
+      "overpriced_by": 0.6,
+      "pts_per_app": 4.17,
+      "xpts_per_app": 3.46
+    },
+    {
+      "web_name": "Semenyo",
+      "position": "MID",
+      "price_now": 8.1,
+      "fair_price": 5.39,
+      "overpriced_by": 2.71,
+      "pts_per_app": 4.75,
+      "xpts_per_app": 3.15
+    },
+    {
+      "web_name": "Cunha",
+      "position": "MID",
+      "price_now": 7.7,
+      "fair_price": 5.26,
+      "overpriced_by": 2.44,
+      "pts_per_app": 3.69,
+      "xpts_per_app": 3.11
+    },
+    {
+      "web_name": "Palmer",
+      "position": "MID",
+      "price_now": 9.7,
+      "fair_price": 8.01,
+      "overpriced_by": 1.69,
+      "pts_per_app": 4.15,
+      "xpts_per_app": 4.03
+    },
+    {
+      "web_name": "Cherki",
+      "position": "MID",
+      "price_now": 7.7,
+      "fair_price": 6.23,
+      "overpriced_by": 1.47,
+      "pts_per_app": 5.5,
+      "xpts_per_app": 3.43
+    },
+    {
+      "web_name": "Haaland",
+      "position": "FWD",
+      "price_now": 15.7,
+      "fair_price": 14.05,
+      "overpriced_by": 1.65,
+      "pts_per_app": 6.85,
+      "xpts_per_app": 5.22
+    },
+    {
+      "web_name": "Havertz",
+      "position": "FWD",
+      "price_now": 7.4,
+      "fair_price": 6.19,
+      "overpriced_by": 1.21,
+      "pts_per_app": 4.0,
+      "xpts_per_app": 3.83
+    }
+  ],
+  "underpriced_xi": [
+    {
+      "web_name": "Tzolakis",
+      "position": "GKP",
+      "price_now": 4.7,
+      "fair_price": 6.67,
+      "overpriced_by": -1.97,
+      "pts_per_app": 4.85,
+      "xpts_per_app": 3.71
+    },
+    {
+      "web_name": "Bogle",
+      "position": "DEF",
+      "price_now": 4.9,
+      "fair_price": 10.41,
+      "overpriced_by": -5.51,
+      "pts_per_app": 5.58,
+      "xpts_per_app": 4.49
+    },
+    {
+      "web_name": "De Cuyper",
+      "position": "DEF",
+      "price_now": 5.6,
+      "fair_price": 9.37,
+      "overpriced_by": -3.77,
+      "pts_per_app": 6.38,
+      "xpts_per_app": 4.28
+    },
+    {
+      "web_name": "Van Hecke",
+      "position": "DEF",
+      "price_now": 5.3,
+      "fair_price": 8.47,
+      "overpriced_by": -3.17,
+      "pts_per_app": 5.83,
+      "xpts_per_app": 4.1
+    },
+    {
+      "web_name": "Silva",
+      "position": "DEF",
+      "price_now": 5.1,
+      "fair_price": 7.47,
+      "overpriced_by": -2.37,
+      "pts_per_app": 4.77,
+      "xpts_per_app": 3.9
+    },
+    {
+      "web_name": "E.Le F\u00e9e",
+      "position": "MID",
+      "price_now": 5.7,
+      "fair_price": 9.76,
+      "overpriced_by": -4.06,
+      "pts_per_app": 4.17,
+      "xpts_per_app": 4.61
+    },
+    {
+      "web_name": "Gro\u00df",
+      "position": "MID",
+      "price_now": 6.4,
+      "fair_price": 9.73,
+      "overpriced_by": -3.33,
+      "pts_per_app": 6.08,
+      "xpts_per_app": 4.6
+    },
+    {
+      "web_name": "Tavernier",
+      "position": "MID",
+      "price_now": 6.9,
+      "fair_price": 10.17,
+      "overpriced_by": -3.27,
+      "pts_per_app": 5.92,
+      "xpts_per_app": 4.75
+    },
+    {
+      "web_name": "Barnes",
+      "position": "MID",
+      "price_now": 6.1,
+      "fair_price": 9.05,
+      "overpriced_by": -2.95,
+      "pts_per_app": 5.85,
+      "xpts_per_app": 4.37
+    },
+    {
+      "web_name": "Barry",
+      "position": "FWD",
+      "price_now": 5.7,
+      "fair_price": 13.23,
+      "overpriced_by": -7.53,
+      "pts_per_app": 4.92,
+      "xpts_per_app": 5.08
+    },
+    {
+      "web_name": "Brobbey",
+      "position": "FWD",
+      "price_now": 5.6,
+      "fair_price": 10.3,
+      "overpriced_by": -4.7,
+      "pts_per_app": 4.0,
+      "xpts_per_app": 4.56
+    }
+  ],
+  "players_rated": 251
+}
