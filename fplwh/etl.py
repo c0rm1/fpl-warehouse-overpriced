@@ -49,7 +49,7 @@ def transform(b, hist):
     f = f.merge(player[["player_id", "position"]], on="player_id", how="left")
     f["price_band"] = [band(p, v) for p, v in zip(f.position, f.price)]
     keep = ["player_id", "fixture", "round", "opponent_team", "was_home", "kickoff_time", "minutes", "total_points", "goals_scored", "assists",
-            "clean_sheets", "goals_conceded", "bonus", "bps", "saves", "expected_goals", "expected_assists", "expected_goals_conceded", "starts", "price", "price_band"]
+            "clean_sheets", "goals_conceded", "bonus", "bps", "saves", "tackles", "recoveries", "clearances_blocks_interceptions", "defensive_contribution", "influence", "creativity", "threat", "expected_goals", "expected_assists", "expected_goals_conceded", "starts", "price", "price_band"]
     fact = f[[c for c in keep if c in f.columns]]
     pb = pd.DataFrame([{"position": p, "price_band": k} for p in BANDS for k in ("budget", "mid-range", "premium")])
     return {"dim_position": pos, "dim_team": team, "dim_player": player, "dim_gameweek": ev, "dim_price_band": pb, "fact_player_gw": fact}

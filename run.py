@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Arc, Circle, Rectangle
 
-from fplwh import etl, olap, value
+from fplwh import etl, olap, rating, value
 from fplwh.kits import shirt
 
 ROOT = Path(__file__).parent; DATA = ROOT / "data"; FIG = ROOT / "figures"; FIG.mkdir(exist_ok=True)
@@ -105,9 +105,47 @@ def main():
                 ax.text(j, i, f"{val:.2f}", ha="center", va="center", color=NIGHT if val > np.nanmean(pv.to_numpy()) else CHALK, fontweight="bold")
     ax.set_title("Cube slice: points per appearance"); fig.tight_layout(); fig.savefig(FIG / "cube_pivot.png"); plt.close(fig)
 
+    # hidden gems: an Opta-based rating (FPL's BPS minus what goals, assists and clean sheets already pay)
+    gm = rating.gaps(rating.underlying(t["fact_player_gw"], t["dim_player"]))
+    keep = ["web_name", "position", "price_now", "minutes", "pts90", "pts90_expected", "ubps90", "points_gap_z", "price_gap_z", "gem_score", "selected_by_percent"]
+    res["hidden_gems"] = gm[keep].head(10).round(2).to_dict("records"); res["overrated"] = gm[keep].tail(6).iloc[::-1].round(2).to_dict("records")
+    res["ubps_vs_points_corr"] = gm.groupby("position").apply(lambda g: round(float(g[["ubps90", "pts90"]].corr().iloc[0, 1]), 2)).to_dict()
+    gm[keep + ["team_id"]].round(3).to_csv(ROOT / "hidden_gems.csv", index=False)
+    clubs = dict(zip(t["dim_team"].team_id, t["dim_team"].short_name))
+    gp = gm[np.isfinite(gm[["points_gap_z", "price_gap_z"]]).all(axis=1)]
+    if len(gp) >= 10:                                   # the synthetic test has too few qualified players for a chart
+        fig, ax = plt.subplots(figsize=(11, 9))
+        ax.axhline(0, color=GREY, lw=.8); ax.axvline(0, color=GREY, lw=.8)
+        ax.scatter(gp.price_gap_z, gp.points_gap_z, s=8, color=GREY, alpha=.5)
+        lim = max(abs(gp.price_gap_z).max(), abs(gp.points_gap_z).max()) + .6
+        for grp, side in ((gp.head(10), 1), (gp.tail(6), -1)):           # names in a tidy column at the side, with leader lines
+            g = grp.sort_values("points_gap_z")
+            ys, last = [], -np.inf
+            for y in g.points_gap_z:
+                last = max(y, last + .34); ys.append(last)
+            shift = (np.mean(g.points_gap_z) - np.mean(ys)); ys = [y + shift for y in ys]
+            tx = 2.95 if side > 0 else -3.35
+            for r, ty in zip(g.itertuples(), ys):
+                x, y = r.price_gap_z, r.points_gap_z
+                shirt(ax, x, y, 0.3, clubs.get(r.team_id, ""), zorder=4)
+                ax.plot([x + side * .22, tx - side * .05], [y, ty], color=GREY, lw=.6, alpha=.7, zorder=3)
+                ax.text(tx, ty, f"{r.web_name}  £{r.price_now:.1f}m" if side > 0 else f"£{r.price_now:.1f}m  {r.web_name}",
+                        ha="left" if side > 0 else "right", va="center", fontsize=9, fontweight="bold", zorder=5)
+        lim = max(lim, 5.0)
+        ax.set_xlim(-lim, lim); ax.set_ylim(lim, -lim)                       # points gap flipped: undervalued by points is UP
+        ax.set_aspect("equal")
+        ax.text(lim - .1, -lim + .15, "HIDDEN GEMS\ncheap for how they play,\nand their points undersell it", ha="right", va="top", color=BLUE, fontsize=10, fontweight="bold")
+        ax.text(-lim + .1, lim - .15, "OVERRATED\npricey for how they play,\npoints flattering them", ha="left", va="bottom", color=ORANGE, fontsize=10, fontweight="bold")
+        ax.set_xlabel("Play vs price  (underlying Opta-based BPS per 90, vs what the price predicts; SDs) →")
+        ax.set_ylabel("← Points vs play  (FPL points per 90 vs what the play predicts; SDs, flipped)")
+        ax.set_title("Who's undervalued by their points AND their price?"); ax.grid(color=GREY, alpha=.12)
+        fig.text(.01, .005, "FPL GW 1-13, min 450 minutes · BPS is FPL's Opta-event score; goals, assists and clean sheets removed · whytrustthenumbers", fontsize=8, color=GREY)
+        fig.tight_layout(rect=(0, .015, 1, 1)); fig.savefig(FIG / "hidden_gems.png"); plt.close(fig)
+
     (ROOT / "results.json").write_text(json.dumps(res, indent=2, default=float))
     print(json.dumps({k: res[k] for k in ("warehouse", "gameweeks_played", "players_rated", "xpts_vs_points_corr_per_appearance")}, indent=1))
     print("OVER:", [(r["web_name"], r["price_now"], round(r["overpriced_by"], 1)) for r in res["overpriced_xi"]])
+    print("GEMS:", [(r["web_name"], r["price_now"], r["gem_score"]) for r in res["hidden_gems"]])
     print("UNDER:", [(r["web_name"], r["price_now"], round(r["overpriced_by"], 1)) for r in res["underpriced_xi"]])
 
 

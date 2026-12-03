@@ -69,7 +69,24 @@ Players are drawn as plain shirts in their club's home colours (no crests or pho
 - Premium forwards return 6.36 per appearance, against 4.47 for premium midfielders. That's the biggest gap the cube shows.
 - Brighton have the most FPL points of any club, led by Groß (79).
 
+### Hidden gems: a rating built on Opta events (`figures/hidden_gems.png`)
+
+Opta's own player ratings are licensed, so this uses the closest free thing. FPL's **BPS** (bonus points system) is scored from Opta event data: tackles, recoveries, key passes, successful dribbles, saves, clearances and so on. I take each player's BPS and **remove the parts FPL points already pay for** (the BPS for goals, assists and clean sheets). What's left is an "underlying play" score per 90 that's blind to the scoreline. A centre-back who defends well in a 4-3 defeat still scores well.
+
+Then, within each position (minimum 450 minutes):
+- **Points vs play:** FPL points per 90 against what the underlying play predicts. Negative means the points undersell how well he's playing.
+- **Play vs price:** underlying play per 90 against what his price predicts. Positive means he plays better than he costs.
+- **Gem score** = play vs price − points vs play (both in SDs).
+
+| Hidden gems | Overrated |
+|---|---|
+| Grealish £6.5m · Marmoush £7.0m · Kerkez £5.2m · Anderson £6.2m · Khusanov £5.3m · Henderson £4.9m · Van den Berg £4.9m · Tielemans £5.6m · Tzolakis £4.7m · N.Jackson £7.3m | Calafiori £5.8m · O'Brien £4.8m · Ndoye £5.5m · Barnes £6.1m · Schade £6.0m · Thiago £7.7m |
+
+How much underlying play tracks points per 90 varies a lot by position: forwards 0.88, defenders and keepers 0.62, midfielders only 0.26. So midfield is where points and play disagree most.
+
 ## Limitations
+
+- BPS isn't Opta's rating, only a public score built from the same events. It overweights some actions (passing volume for centre-backs, for example) and FPL's weights are FPL's choice.
 
 - The pound figures are big because FPL prices span £4m to £16m while xPts per appearance only spans about 3 to 5.5. A small xPts edge is worth a lot of money on that line. Read the ranking, not the decimals.
 - xG ignores finishing skill. A genuinely elite finisher (Haaland) will keep beating his xG, so some of his "overprice" is skill, not luck.
