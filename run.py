@@ -12,6 +12,7 @@ import pandas as pd
 from matplotlib.patches import Arc, Circle, Rectangle
 
 from fplwh import etl, olap, value
+from fplwh.kits import shirt
 
 ROOT = Path(__file__).parent; DATA = ROOT / "data"; FIG = ROOT / "figures"; FIG.mkdir(exist_ok=True)
 NAVY, NIGHT, CHALK, ORANGE, BLUE, GREY, PITCH = "#10223a", "#0c1522", "#e8edf5", "#ff5a1f", "#5aa9ff", "#8a97ab", "#1d4d36"
@@ -33,15 +34,15 @@ def pitch(ax):
     ax.set_xlim(-2, 70); ax.set_ylim(-2, 107); ax.set_aspect("equal"); ax.axis("off")
 
 
-def xi_on_pitch(ax, xi, title, colour):
+def xi_on_pitch(ax, xi, title, colour, clubs):
     pitch(ax)
     rows = {"GKP": 16, "DEF": 38, "MID": 64, "FWD": 90}
     for pos, y in rows.items():
         g = xi[xi.position == pos]; xs = np.linspace(68 / (len(g) + 1), 68 - 68 / (len(g) + 1), len(g))
         for x, r in zip(xs, g.itertuples()):
-            ax.add_patch(Circle((x, y), 4.2, color=colour, zorder=3))
-            ax.text(x, y - 7.5, r.web_name, ha="center", va="top", fontsize=9, fontweight="bold", zorder=4)
-            ax.text(x, y - 11.5, f"£{r.price_now:.1f}m ({r.overpriced_by:+.1f})", ha="center", va="top", fontsize=8, color=CHALK, zorder=4)
+            shirt(ax, x, y + 1, 7.2, clubs.get(r.team_id, ""))
+            ax.text(x, y - 3.8, r.web_name, ha="center", va="top", fontsize=9, fontweight="bold", zorder=4)
+            ax.text(x, y - 7.4, f"£{r.price_now:.1f}m ({r.overpriced_by:+.1f})", ha="center", va="top", fontsize=8, color=CHALK, zorder=4)
     ax.set_title(title, fontsize=13)
 
 
@@ -76,8 +77,9 @@ def main():
 
     # headline: two pitches
     fig, axs = plt.subplots(1, 2, figsize=(13, 10.5))
-    xi_on_pitch(axs[0], over, "Overpriced XI: paying for points the numbers don't back", ORANGE)
-    xi_on_pitch(axs[1], under, "Bargain XI: the numbers say they're worth more", BLUE)
+    clubs = dict(zip(t["dim_team"].team_id, t["dim_team"].short_name))
+    xi_on_pitch(axs[0], over, "Overpriced XI: paying for points the numbers don't back", ORANGE, clubs)
+    xi_on_pitch(axs[1], under, "Bargain XI: the numbers say they're worth more", BLUE, clubs)
     fig.text(.5, .02, f"FPL, gameweeks 1-{res['gameweeks_played']} · (+x.x) = price minus fair price from expected points (xG, xA, xGC, minutes) · whytrustthenumbers",
              ha="center", fontsize=9, color=GREY)
     fig.tight_layout(rect=(0, .04, 1, 1)); fig.savefig(FIG / "overpriced_map.png"); plt.close(fig)
