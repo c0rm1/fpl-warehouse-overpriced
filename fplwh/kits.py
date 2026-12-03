@@ -18,14 +18,16 @@ _SHIRT = np.array([(-.5, .5), (-.18, .5), (0, .38), (.18, .5), (.5, .5), (.78, .
                    (-.42, -.55), (-.42, .18), (-.6, .02), (-.78, .2), (-.5, .5)])
 
 
-def shirt(ax, x, y, size, club, zorder=3):
+def shirt(ax, x, y, size, club, zorder=3, flip_y=False):
+    """Draw a shirt centred on (x, y). flip_y=True for axes with an inverted y-axis, so the shirt still reads right way up."""
     body, trim, stripes = KITS.get(club, ("#8a97ab", "#e8edf5", None))
-    pts = _SHIRT * size + np.array([x, y])
+    sy = -1 if flip_y else 1
+    pts = _SHIRT * size * np.array([1, sy]) + np.array([x, y])
     path = Path(pts, [Path.MOVETO] + [Path.LINETO] * (len(pts) - 2) + [Path.CLOSEPOLY])
     patch = PathPatch(path, facecolor=body, edgecolor=trim, lw=2, zorder=zorder); ax.add_patch(patch)
     if stripes:
         for k in np.linspace(-.3, .3, 4):
-            r = Rectangle((x + k * size - .06 * size, y - .55 * size), .12 * size, 1.05 * size, color=stripes, zorder=zorder + .1)
+            r = Rectangle((x + k * size - .06 * size, y - sy * .55 * size), .12 * size, sy * 1.05 * size, color=stripes, zorder=zorder + .1)
             r.set_clip_path(patch); ax.add_patch(r)
-    collar = PathPatch(Path(np.array([(-.18, .5), (0, .38), (.18, .5)]) * size + np.array([x, y])), fill=False, edgecolor=trim, lw=2.5, zorder=zorder + .2)
+    collar = PathPatch(Path(np.array([(-.18, .5), (0, .38), (.18, .5)]) * size * np.array([1, sy]) + np.array([x, y])), fill=False, edgecolor=trim, lw=2.5, zorder=zorder + .2)
     ax.add_patch(collar)

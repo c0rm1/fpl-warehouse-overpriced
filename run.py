@@ -127,7 +127,7 @@ def main():
             tx = 2.95 if side > 0 else -3.35
             for r, ty in zip(g.itertuples(), ys):
                 x, y = r.price_gap_z, r.points_gap_z
-                shirt(ax, x, y, 0.3, clubs.get(r.team_id, ""), zorder=4)
+                shirt(ax, x, y, 0.3, clubs.get(r.team_id, ""), zorder=4, flip_y=True)
                 ax.plot([x + side * .22, tx - side * .05], [y, ty], color=GREY, lw=.6, alpha=.7, zorder=3)
                 ax.text(tx, ty, f"{r.web_name}  £{r.price_now:.1f}m" if side > 0 else f"£{r.price_now:.1f}m  {r.web_name}",
                         ha="left" if side > 0 else "right", va="center", fontsize=9, fontweight="bold", zorder=5)
